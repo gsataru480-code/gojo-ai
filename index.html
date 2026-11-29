@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b14">
+<title>Gojo AI</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090b14;
+  color: white;
+  font-family: Arial, sans-serif;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 18px;
+  background: #151827;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #a78bfa;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+button {
+  cursor: pointer;
+}
+
+.newchat {
+  background: #292d42;
+  color: white;
+  border: 0;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.welcome {
+  text-align: center;
+  margin-top: 100px;
+}
+
+.welcome h1 {
+  font-size: 28px;
+  margin: 15px;
+}
+
+.welcome p {
+  color: #9ca3af;
+}
+
+.message {
+  padding: 13px;
+  border-radius: 14px;
+  margin: 12px 0;
+  max-width: 85%;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.user {
+  background: #6847d9;
+  margin-left: auto;
+}
+
+.bot {
+  background: #202638;
+  margin-right: auto;
+}
+
+footer {
+  padding: 12px;
+  background: #151827;
+}
+
+.inputbox {
+  display: flex;
+  gap: 8px;
+}
+
+textarea {
+  flex: 1;
+  height: 48px;
+  background: #252a3d;
+  color: white;
+  border: 1px solid #444a60;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 15px;
+  resize: none;
+}
+
+#send {
+  width: 50px;
+  background: #7955e8;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+.note {
+  text-align: center;
+  color: #858ba0;
+  font-size: 11px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ GOJO AI</div>
+  <button class="newchat" onclick="newChat()">+ New Chat</button>
+</header>
+
+<main id="chat">
+  <div class="welcome" id="welcome">
+    <div style="font-size:50px;color:#a78bfa">✦</div>
+    <h1>Welcome to Gojo AI</h1>
+    <p>How can I help you today?</p>
+  </div>
+</main>
+
+<footer>
+  <div class="inputbox">
+    <textarea id="input"
+      placeholder="Ask Gojo AI anything..."></textarea>
+    <button id="send" onclick="sendMessage()">➤</button>
+  </div>
+  <div class="note">GOJO AI • Your Personal Assistant</div>
+</footer>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage() {
+  const text = input.value.trim();
+  if (!text || send.disabled) return;
+
+  const welcome = document.getElementById("welcome");
+  if (welcome) welcome.remove();
+
+  addMessage(text, "user");
+  input.value = "";
+  send.disabled = true;
+
+  const loading = document.createElement("div");
+  loading.className = "message bot";
+  loading.textContent = "Gojo AI is preparing...";
+  chat.appendChild(loading);
+
+  setTimeout(() => {
+    loading.textContent =
+      "Your message was received! Real AI connection is coming next.";
+    send.disabled = false;
+  }, 700);
+}
+
+function newChat() {
+  chat.innerHTML = `
+    <div class="welcome" id="welcome">
+      <div style="font-size:50px;color:#a78bfa">✦</div>
+      <h1>Welcome to Gojo AI</h1>
+      <p>How can I help you today?</p>
+    </div>
+  `;
+  input.value = "";
+}
+
+input.addEventListener("keydown", function(e) {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+</script>
+
+</body>
+</html>
